@@ -1,7 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 const SITE_URL = "https://christopalis.com";
+
+export const viewport: Viewport = {
+  themeColor: "#faf9f5",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -10,19 +14,18 @@ export const metadata: Metadata = {
     template: "%s | Chris Topalis",
   },
   description:
-    "Software Engineer based in Athens, Greece. Specializing in TypeScript, React, .NET, and full-stack e-commerce development. Currently building fintech products at Wealthyhood.",
+    "Software engineer in Athens working on the API layer and full-stack investment platform at Wealthyhood. Previously built e-commerce platforms and ERP integrations at SLEED.",
   keywords: [
     "Chris Topalis",
     "Software Engineer",
-    "Full-Stack Developer",
+    "Full-Stack Engineer",
     "TypeScript",
     "React",
     "Next.js",
     ".NET",
-    "E-Commerce Developer",
-    "Athens Greece",
+    "MongoDB",
+    "Athens",
     "Wealthyhood",
-    "Portfolio",
   ],
   authors: [{ name: "Chris Topalis", url: SITE_URL }],
   creator: "Chris Topalis",
@@ -33,7 +36,7 @@ export const metadata: Metadata = {
     siteName: "Chris Topalis",
     title: "Chris Topalis — Software Engineer",
     description:
-      "Full-stack engineer crafting high-performance e-commerce platforms and fintech products. TypeScript, React, .NET.",
+      "Software engineer in Athens building fintech APIs at Wealthyhood. Previously architected e-commerce platforms and ERP integrations.",
     images: [
       {
         url: "/opengraph-image",
@@ -47,7 +50,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Chris Topalis — Software Engineer",
     description:
-      "Full-stack engineer crafting high-performance e-commerce platforms and fintech products.",
+      "Software engineer in Athens building fintech APIs at Wealthyhood. Previously architected e-commerce platforms and ERP integrations.",
     images: ["/opengraph-image"],
   },
   alternates: {
@@ -72,8 +75,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className="h-full">
+      <body className="min-h-full flex flex-col">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-3 focus:py-2 focus:bg-text focus:text-bg focus:text-sm focus:rounded"
+        >
+          Skip to content
+        </a>
+        {children}
+      </body>
     </html>
   );
 }

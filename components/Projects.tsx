@@ -1,222 +1,144 @@
 "use client";
 
 import { useState } from "react";
-import AnimatedSection from "./AnimatedSection";
-import ProjectVisual from "./ProjectVisual";
-import { PROJECTS, ProjectCategory, ProjectSlug } from "@/data/portfolio";
+import { AnimatePresence, motion } from "framer-motion";
+import { PROJECTS, ProjectSlug } from "@/data/portfolio";
+import SystemDiagram from "./SystemDiagram";
+import { ArrowUpRightIcon, ChevronIcon } from "./Icons";
 
-type FilterOption = "all" | ProjectCategory;
+export default function Projects() {
+  const [openSlug, setOpenSlug] = useState<ProjectSlug | null>("wealthyhood");
 
-const filters: { label: string; value: FilterOption }[] = [
-  { label: "All (5)", value: "all" },
-  { label: "Fintech", value: "fintech" },
-  { label: "E-Commerce", value: "ecommerce" },
-  { label: "ERP & Integrations", value: "erp" },
-];
-
-interface ProjectsProps {
-  onSelectProject: (slug: ProjectSlug) => void;
-}
-
-export default function Projects({ onSelectProject }: ProjectsProps) {
-  const [activeFilter, setActiveFilter] = useState<FilterOption>("all");
-
-  const visibleProjects =
-    activeFilter === "all"
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.categories.includes(activeFilter));
-
-  const flagship = visibleProjects.find((p) => p.flagship);
-  const gridProjects = visibleProjects.filter((p) => !p.flagship);
+  function toggleProject(slug: ProjectSlug) {
+    setOpenSlug((current) => (current === slug ? null : slug));
+  }
 
   return (
-    <section
-      id="projects"
-      className="py-20 sm:py-28 border-b border-border relative"
-    >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <AnimatedSection>
-          <div className="flex flex-wrap items-end justify-between gap-6 mb-10 sm:mb-12">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-widest text-brass mb-2">
-                01 / Selected Work
-              </p>
-              <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-text">
-                Production systems &amp;{" "}
-                <span className="font-display italic text-accent">
-                  flagship brands
-                </span>
-              </h2>
-            </div>
+    <section id="work" className="w-full">
+      <div className="max-w-[880px] mx-auto px-5 sm:px-8 py-14 sm:py-20 border-b border-border">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-y-6 md:gap-x-8 items-start">
+          {/* Left rail section heading */}
+          <div className="md:col-span-3 md:pt-1">
+            <h2 className="text-sm font-medium text-text">Selected work</h2>
+            <p className="text-xs text-muted mt-1 leading-relaxed">
+              Select an entry to inspect system architecture and scope.
+            </p>
+          </div>
 
-            {/* Category filter pills */}
-            <div
-              role="group"
-              aria-label="Filter projects by domain"
-              className="flex flex-wrap items-center gap-2"
-            >
-              {filters.map((f) => {
-                const isActive = activeFilter === f.value;
-                return (
+          {/* Right rail expandable engineering ledger */}
+          <div className="md:col-span-9 border-t border-border">
+            {PROJECTS.map((project) => {
+              const isOpen = openSlug === project.slug;
+              const panelId = `project-panel-${project.slug}`;
+
+              return (
+                <div key={project.slug} className="border-b border-border">
                   <button
-                    key={f.value}
                     type="button"
-                    onClick={() => setActiveFilter(f.value)}
-                    aria-pressed={isActive}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
-                      isActive
-                        ? "bg-text text-surface"
-                        : "bg-surface text-subtle border border-border hover:border-border-strong hover:text-text"
-                    }`}
+                    onClick={() => toggleProject(project.slug)}
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    className="w-full py-4 text-left flex items-start sm:items-baseline justify-between gap-4 group cursor-pointer"
                   >
-                    {f.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </AnimatedSection>
-
-        {/* Flagship Feature Card (Wealthyhood) */}
-        {flagship && (
-          <AnimatedSection className="mb-7">
-            <article
-              onClick={() => onSelectProject(flagship.slug)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  onSelectProject(flagship.slug);
-                }
-              }}
-              role="button"
-              tabIndex={0}
-              aria-label={`Inspect ${flagship.title} case study`}
-              className="editorial-card rounded-2xl overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              <div className="grid grid-cols-1 lg:grid-cols-12">
-                {/* Left narrative */}
-                <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
-                  <div className="space-y-4">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-accent-soft text-accent font-medium">
-                        Current Role · Flagship
-                      </span>
-                      <span className="font-mono text-xs text-muted">
-                        {flagship.url}
-                      </span>
-                    </div>
-
-                    <div>
-                      <h3 className="text-2xl sm:text-3xl font-medium tracking-tight text-text">
-                        {flagship.title}
-                      </h3>
-                      <p className="font-mono text-xs uppercase tracking-wider text-brass mt-1">
-                        {flagship.brand}
-                      </p>
-                    </div>
-
-                    <p className="text-sm text-subtle leading-relaxed">
-                      {flagship.summary}
-                    </p>
-
-                    <div className="p-3.5 rounded-xl bg-bg border border-border text-xs space-y-1">
-                      <div className="font-mono uppercase tracking-wider text-muted">
-                        Scope Owned
-                      </div>
-                      <div className="font-medium text-text">
-                        {flagship.ownership}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-border">
-                    <div className="flex flex-wrap gap-1.5">
-                      {flagship.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="text-xs px-2.5 py-1 rounded-full bg-bg border border-border text-subtle"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                    <span className="inline-flex items-center gap-1 text-xs font-medium text-accent">
-                      Case Study <span aria-hidden="true">→</span>
-                    </span>
-                  </div>
-                </div>
-
-                {/* Right bespoke visual stage */}
-                <div className="lg:col-span-7">
-                  <ProjectVisual
-                    slug={flagship.slug}
-                    url={flagship.url}
-                    via={flagship.via}
-                  />
-                </div>
-              </div>
-            </article>
-          </AnimatedSection>
-        )}
-
-        {/* 2x2 Editorial Bento Grid */}
-        {gridProjects.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
-            {gridProjects.map((project, index) => (
-              <AnimatedSection key={project.slug} delay={index * 0.06}>
-                <article
-                  onClick={() => onSelectProject(project.slug)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      onSelectProject(project.slug);
-                    }
-                  }}
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`Inspect ${project.title} case study`}
-                  className="editorial-card rounded-2xl overflow-hidden flex flex-col h-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                >
-                  <ProjectVisual
-                    slug={project.slug}
-                    url={project.url}
-                    via={project.via}
-                  />
-
-                  <div className="p-6 flex-1 flex flex-col justify-between gap-5">
-                    <div className="space-y-2.5">
-                      <div className="flex items-center justify-between gap-3">
-                        <h3 className="text-xl font-medium text-text">
+                    <div className="min-w-0 space-y-0.5">
+                      <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                        <span className="text-[15.5px] font-medium text-text group-hover:text-accent transition-colors">
                           {project.title}
-                        </h3>
-                        <span className="text-xs font-medium text-accent shrink-0">
-                          Details <span aria-hidden="true">→</span>
+                        </span>
+                        <span className="text-sm text-subtle">
+                          {project.scopeLine}
                         </span>
                       </div>
-                      <p className="font-mono text-xs uppercase tracking-wider text-brass">
-                        {project.brand}
-                      </p>
-                      <p className="text-sm text-subtle leading-relaxed">
-                        {project.summary}
-                      </p>
                     </div>
 
-                    <div className="flex flex-wrap gap-1.5 pt-3.5 border-t border-border">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="text-xs px-2.5 py-1 rounded-full bg-bg border border-border text-subtle"
-                        >
-                          {tag}
-                        </span>
-                      ))}
+                    <div className="flex items-center gap-3 shrink-0 pt-0.5 sm:pt-0">
+                      <span className="font-mono text-xs text-muted tabular">
+                        {project.period}
+                      </span>
+                      <ChevronIcon
+                        className={`w-3.5 h-3.5 text-muted transition-transform duration-200 ${
+                          isOpen ? "rotate-180 text-text" : ""
+                        }`}
+                      />
                     </div>
-                  </div>
-                </article>
-              </AnimatedSection>
-            ))}
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        id={panelId}
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{
+                          duration: 0.22,
+                          ease: [0.16, 1, 0.3, 1],
+                        }}
+                        className="overflow-hidden"
+                      >
+                        <div className="pb-6 pt-1 space-y-5">
+                          {/* Hairline system architecture diagram */}
+                          <SystemDiagram
+                            nodes={project.topology}
+                            title={project.title}
+                          />
+
+                          {/* Concise technical notes */}
+                          <div className="space-y-3 max-w-[60ch]">
+                            <p className="text-sm text-subtle leading-[1.68]">
+                              {project.summary}
+                            </p>
+
+                            <ul className="space-y-1.5 text-sm text-text">
+                              {project.notes.map((note) => (
+                                <li
+                                  key={note}
+                                  className="flex items-start gap-2.5 leading-relaxed"
+                                >
+                                  <span
+                                    className="mt-2.5 w-1 h-1 rounded-full bg-muted shrink-0"
+                                    aria-hidden="true"
+                                  />
+                                  <span>{note}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+
+                          {/* Quiet metadata footer + external link */}
+                          <div className="pt-3 border-t border-border/80 flex flex-col sm:flex-row sm:items-end justify-between gap-3 text-xs">
+                            <div className="space-y-1 text-muted min-w-0">
+                              <p>
+                                <strong className="font-medium text-subtle">
+                                  Scope:
+                                </strong>{" "}
+                                {project.ownership}
+                              </p>
+                              <p className="font-mono" translate="no">
+                                {project.stack.join(", ")}
+                              </p>
+                            </div>
+
+                            <a
+                              href={`https://${project.url}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 font-mono text-text hover:text-accent transition-colors shrink-0 self-start sm:self-end"
+                              translate="no"
+                            >
+                              <span>{project.url}</span>
+                              <ArrowUpRightIcon className="w-3.5 h-3.5" />
+                            </a>
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
           </div>
-        )}
+        </div>
       </div>
     </section>
   );

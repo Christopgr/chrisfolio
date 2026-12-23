@@ -14,13 +14,12 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#b3322a",
+          background: "#141413",
           borderRadius: 36,
-          fontFamily: "serif",
-          fontSize: 110,
-          fontWeight: 700,
-          color: "#fdfbf8",
-          letterSpacing: "-0.02em",
+          fontFamily: "Georgia, serif",
+          fontSize: 108,
+          fontWeight: 400,
+          color: "#faf9f5",
         }}
       >
         C

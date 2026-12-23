@@ -1,14 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { PROJECTS, ProjectSlug, SITE_INFO } from "@/data/portfolio";
+import { SITE_INFO } from "@/data/portfolio";
+import { ArrowUpRightIcon, CheckIcon, CopyIcon } from "./Icons";
 
-interface HeroProps {
-  onSelectProject: (slug: ProjectSlug) => void;
-}
-
-export default function Hero({ onSelectProject }: HeroProps) {
+export default function Hero() {
   const [copied, setCopied] = useState(false);
 
   async function handleCopyEmail() {
@@ -22,160 +18,80 @@ export default function Hero({ onSelectProject }: HeroProps) {
   }
 
   return (
-    <section id="top" className="relative border-b border-border">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 pt-10 sm:pt-14 pb-12 sm:pb-16">
-        {/* Eyebrow metadata bar */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-wrap items-center justify-between gap-3 pb-7 border-b border-border"
-        >
-          <span className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-surface border border-border text-xs text-subtle">
-            <span className="w-2 h-2 rounded-full bg-accent live-dot" />
-            <span>
-              Software Engineer at{" "}
-              <strong className="font-medium text-text">Wealthyhood</strong>
-            </span>
-          </span>
-          <span className="font-mono text-xs uppercase tracking-wider text-muted">
-            Fintech · E-Commerce · Full-Stack · Athens
-          </span>
-        </motion.div>
+    <section id="top" className="w-full">
+      <div className="max-w-[880px] mx-auto px-5 sm:px-8 py-14 sm:py-20 border-b border-border">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-y-5 md:gap-x-8 items-start">
+          {/* Left margin metadata */}
+          <div className="md:col-span-3 md:pt-2 space-y-1 text-sm text-muted">
+            <p className="text-text font-medium">Software engineer</p>
+            <p>{SITE_INFO.location}</p>
+          </div>
 
-        {/* Editorial Display Headline */}
-        <motion.h1
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-          className="pt-8 sm:pt-10 pb-8 sm:pb-10 text-[42px] sm:text-6xl lg:text-[76px] font-light tracking-[-0.03em] leading-[1.03] text-text max-w-4xl"
-        >
-          Engineering fintech &amp;{" "}
-          <span className="font-display italic font-normal text-accent">
-            commerce
-          </span>{" "}
-          built to scale.
-        </motion.h1>
+          {/* Primary reading rail */}
+          <div className="md:col-span-9 space-y-6 max-w-[62ch]">
+            <h1 className="font-serif text-[32px] sm:text-[40px] font-normal leading-[1.18] tracking-[-0.02em] text-text">
+              Building fintech APIs at Wealthyhood and full-stack commerce
+              systems in Athens.
+            </h1>
 
-        {/* Asymmetric Split: Positioning + Architectural Index Ledger */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.55,
-              delay: 0.16,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-            className="lg:col-span-7 space-y-6"
-          >
-            <p className="text-base sm:text-lg text-subtle leading-relaxed max-w-xl">
-              Full-stack software engineer in Athens working on the investment
-              platform at{" "}
-              <span className="text-text font-medium">Wealthyhood</span>.
-              Previously spent nearly five years building flagship e-commerce
-              platforms and ERP integrations for brands like{" "}
-              <span className="text-text font-medium">
-                Lacoste, Politeia, AntetokounBros,
-              </span>{" "}
-              and <span className="text-text font-medium">Bodytalk</span>.
+            <p className="text-[15.5px] sm:text-base text-subtle leading-[1.68]">
+              I work primarily on the TypeScript and MongoDB API layer at{" "}
+              <a
+                href="https://wealthyhood.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="editorial-link text-text"
+              >
+                Wealthyhood
+              </a>
+              , alongside internal React tools serving thousands of investors
+              daily. Previously spent nearly five years as a core developer at{" "}
+              <span className="text-text">SLEED</span> building e-commerce
+              platforms, catalog search, and ERP integrations for Lacoste,
+              Politeia, AntetokounBros, and Bodytalk.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href="#projects"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent text-white text-sm font-medium hover:bg-accent-dim transition-colors duration-200"
-              >
-                <span>Explore Selected Work</span>
-                <span aria-hidden="true">↓</span>
-              </a>
+            {/* Quiet inline actions */}
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 pt-1 text-sm">
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-surface text-text text-sm font-medium border border-border-strong hover:border-text transition-colors duration-200 cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-text hover:text-accent transition-colors cursor-pointer"
               >
-                <span>
-                  {copied ? "Copied email ✓" : `Copy ${SITE_INFO.email}`}
-                </span>
+                {copied ? (
+                  <CheckIcon className="w-3.5 h-3.5 text-accent" />
+                ) : (
+                  <CopyIcon className="w-3.5 h-3.5 text-muted" />
+                )}
+                <span>{copied ? "Copied email" : SITE_INFO.email}</span>
               </button>
-            </div>
-          </motion.div>
 
-          {/* Architectural Profile Index Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.55,
-              delay: 0.24,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-            className="lg:col-span-5 rounded-2xl bg-surface border border-border p-5 space-y-3"
-          >
-            <div className="flex items-center justify-between font-mono text-xs uppercase tracking-wider pb-2.5 border-b border-border text-brass">
-              <span>Index / Profile</span>
-              <span>2018 — Present</span>
-            </div>
-            <div className="grid grid-cols-12 gap-2 text-xs py-1.5 border-b border-border">
-              <span className="col-span-4 font-mono text-muted">Focus</span>
-              <span className="col-span-8 font-medium text-text">
-                API Systems · Full-Stack Web · ERP
-              </span>
-            </div>
-            <div className="grid grid-cols-12 gap-2 text-xs py-1.5 border-b border-border">
-              <span className="col-span-4 font-mono text-muted">
-                Core Stack
-              </span>
-              <span className="col-span-8 font-medium text-text">
-                TypeScript · React · .NET 8 · MongoDB
-              </span>
-            </div>
-            <div className="grid grid-cols-12 gap-2 text-xs py-1.5 border-b border-border">
-              <span className="col-span-4 font-mono text-muted">
-                Availability
-              </span>
-              <span className="col-span-8 text-subtle">
-                Low for projects · Open to good chats
-              </span>
-            </div>
-            <div className="grid grid-cols-12 gap-2 text-xs pt-1.5">
-              <span className="col-span-4 font-mono text-muted">
-                Off-Screen
-              </span>
-              <span className="col-span-8 text-subtle">
-                25-yr family packaging business
-              </span>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Above-the-fold Brand Proof Strip */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.32 }}
-          className="mt-10 pt-6 border-t border-border flex flex-wrap items-center justify-between gap-x-6 gap-y-3"
-        >
-          <span className="font-mono text-xs uppercase tracking-wider text-muted">
-            Shipped production work for
-          </span>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            {PROJECTS.map((project) => (
-              <button
-                key={project.slug}
-                type="button"
-                onClick={() => onSelectProject(project.slug)}
-                className="text-xs font-semibold tracking-[0.14em] uppercase text-subtle hover:text-accent transition-colors cursor-pointer"
+              <a
+                href={SITE_INFO.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-subtle hover:text-text transition-colors"
               >
-                {project.title === "Lacoste Greece"
-                  ? "Lacoste"
-                  : project.title === "Politeia Net"
-                  ? "Politeia"
-                  : project.title}
-              </button>
-            ))}
+                <span>GitHub</span>
+                <ArrowUpRightIcon className="w-3.5 h-3.5 text-muted" />
+              </a>
+
+              <a
+                href={SITE_INFO.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-subtle hover:text-text transition-colors"
+              >
+                <span>LinkedIn</span>
+                <ArrowUpRightIcon className="w-3.5 h-3.5 text-muted" />
+              </a>
+            </div>
+
+            <span className="sr-only" aria-live="polite">
+              {copied ? "Email address copied to clipboard." : ""}
+            </span>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
