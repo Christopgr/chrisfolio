@@ -1,38 +1,28 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=Bodoni+Moda:opsz,wght@6..96,400..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 @import "tailwindcss";
 
 @theme inline {
-  --color-bg: #f3eeed;
-  --color-surface: #ffffff;
-  --color-border: #d9d0ce;
-  --color-muted: #6e6260;
-  --color-text: #1a1a1a;
-  --color-subtle: #6e6360;
-  --color-accent: #b8332e;
-  --color-accent-dim: #9a2b27;
-  --color-accent-light: #c94a45;
-  --color-gold: #7d6610;
-  --color-gold-dim: #7d6610;
+  --color-bg: #f6f2ec;
+  --color-bg-alt: #efe9e0;
+  --color-surface: #fdfbf8;
+  --color-border: #e2d9ce;
+  --color-border-strong: #c9beb0;
+  --color-text: #161311;
+  --color-subtle: #534c46;
+  --color-muted: #6c635b;
+  --color-accent: #b3322a;
+  --color-accent-dim: #91241e;
+  --color-accent-soft: #f3e2df;
+  --color-brass: #80631d;
+  --color-brass-soft: #f2ebd9;
 
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display: "Instrument Serif", Georgia, serif;
   --font-logo: "Bodoni Moda", Georgia, serif;
-
-  --animate-fade-up: fadeUp 0.6s ease forwards;
-  --animate-fade-in: fadeIn 0.5s ease forwards;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes fadeUp {
-  0% { opacity: 0; transform: translateY(24px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeIn {
-  0% { opacity: 0; }
-  100% { opacity: 1; }
 }
 
 * {
@@ -53,47 +43,69 @@ body {
 }
 
 ::selection {
-  background-color: #b8332e22;
-  color: #1a1a1a;
+  background-color: rgba(179, 50, 42, 0.16);
+  color: var(--color-text);
 }
 
-/* Subtle noise texture */
+/* Delicate paper grain */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
   pointer-events: none;
   z-index: 50;
-  opacity: 0.4;
+  opacity: 0.45;
 }
 
-.gradient-text {
-  background: linear-gradient(135deg, #1a1a1a 0%, #6e6360 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.editorial-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease,
+    box-shadow 0.3s ease;
 }
 
-.accent-gradient {
-  background: linear-gradient(135deg, #c94a45 0%, #b8332e 60%, #9a2b27 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.card-hover {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.card-hover:hover {
+.editorial-card:hover {
   transform: translateY(-3px);
-  border-color: var(--color-muted);
-  box-shadow: 0 8px 40px rgba(184, 51, 46, 0.08);
+  border-color: var(--color-border-strong);
+  box-shadow: 0 20px 44px -26px rgba(22, 19, 17, 0.18);
 }
 
-.glow {
-  box-shadow: 0 0 80px rgba(184, 51, 46, 0.06);
+.stage-zoom {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-card:hover .stage-zoom {
+  transform: scale(1.028);
+}
+
+@keyframes softPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+.live-dot {
+  animation: softPulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .live-dot,
+  .editorial-card,
+  .stage-zoom {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 /* Custom scrollbar */
@@ -104,9 +116,9 @@ body::after {
   background: var(--color-bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-muted);
-  border-radius: 3px;
+  background: var(--color-border-strong);
+  border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-subtle);
+  background: var(--color-muted);
 }

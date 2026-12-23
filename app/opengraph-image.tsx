@@ -14,111 +14,105 @@ export default function OGImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "center",
-          alignItems: "center",
-          background: "#f3eeed",
+          justifyContent: "space-between",
+          background: "#f6f2ec",
           fontFamily: "sans-serif",
+          padding: "56px 64px",
           position: "relative",
         }}
       >
-        {/* Accent glow */}
-        <div
-          style={{
-            position: "absolute",
-            top: "50%",
-            left: "50%",
-            transform: "translate(-50%, -50%)",
-            width: 500,
-            height: 500,
-            borderRadius: "50%",
-            background: "rgba(184, 51, 46, 0.06)",
-            filter: "blur(80px)",
-          }}
-        />
-
-        {/* Top line */}
+        {/* Top editorial rule bar */}
         <div
           style={{
             display: "flex",
             alignItems: "center",
-            gap: 12,
-            marginBottom: 24,
+            justifyContent: "space-between",
+            borderBottom: "1px solid #e2d9ce",
+            paddingBottom: 24,
           }}
         >
-          <div
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+            <div
+              style={{
+                width: 10,
+                height: 10,
+                borderRadius: "50%",
+                background: "#b3322a",
+              }}
+            />
+            <span style={{ color: "#534c46", fontSize: 20 }}>
+              Software Engineer at Wealthyhood
+            </span>
+          </div>
+          <span
             style={{
-              width: 8,
-              height: 8,
-              borderRadius: "50%",
-              background: "#ebbd58",
+              color: "#80631d",
+              fontSize: 16,
+              letterSpacing: "0.14em",
+              textTransform: "uppercase",
             }}
-          />
-          <span style={{ color: "#6e6360", fontSize: 20 }}>
-            Software Engineer @ Wealthyhood
+          >
+            Athens, Greece
           </span>
         </div>
 
-        {/* Name */}
-        <h1
-          style={{
-            fontSize: 72,
-            fontWeight: 300,
-            color: "#1a1a1a",
-            margin: 0,
-            letterSpacing: "-0.02em",
-          }}
-        >
-          Chris Topalis
-        </h1>
+        {/* Main title */}
+        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+          <h1
+            style={{
+              fontSize: 76,
+              fontWeight: 300,
+              color: "#161311",
+              margin: 0,
+              lineHeight: 1.04,
+              letterSpacing: "-0.03em",
+            }}
+          >
+            Chris Topalis
+          </h1>
+          <p
+            style={{
+              fontSize: 32,
+              color: "#b3322a",
+              margin: 0,
+              fontStyle: "italic",
+            }}
+          >
+            Engineering fintech &amp; commerce built to scale.
+          </p>
+        </div>
 
-        {/* Tagline */}
-        <p
-          style={{
-            fontSize: 24,
-            color: "#b8332e",
-            margin: "16px 0 0 0",
-            fontStyle: "italic",
-          }}
-        >
-          Crafting Digital Experiences That Matter
-        </p>
-
-        {/* Skills */}
+        {/* Bottom stack + domain */}
         <div
           style={{
             display: "flex",
-            gap: 12,
-            marginTop: 40,
+            alignItems: "center",
+            justifyContent: "space-between",
+            borderTop: "1px solid #e2d9ce",
+            paddingTop: 24,
           }}
         >
-          {["TypeScript", "React", ".NET", "MongoDB"].map((skill) => (
-            <span
-              key={skill}
-              style={{
-                padding: "8px 20px",
-                borderRadius: 999,
-                border: "1px solid #d9d0ce",
-                color: "#6e6360",
-                fontSize: 16,
-                background: "#ffffff",
-              }}
-            >
-              {skill}
-            </span>
-          ))}
+          <div style={{ display: "flex", gap: 12 }}>
+            {["TypeScript", "React", ".NET 8", "MongoDB"].map((skill) => (
+              <span
+                key={skill}
+                style={{
+                  padding: "8px 18px",
+                  borderRadius: 999,
+                  border: "1px solid #e2d9ce",
+                  color: "#534c46",
+                  fontSize: 16,
+                  background: "#fdfbf8",
+                }}
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
+          <span style={{ color: "#6c635b", fontSize: 18 }}>
+            christopalis.com
+          </span>
         </div>
-
-        {/* Domain */}
-        <p
-          style={{
-            position: "absolute",
-            bottom: 32,
-            color: "#b5aaa7",
-            fontSize: 16,
-          }}
-        >
-          christopalis.com
-        </p>
       </div>
     ),
     { ...size }

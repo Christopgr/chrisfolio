@@ -1,102 +1,93 @@
 "use client";
 
 import AnimatedSection from "./AnimatedSection";
+import { EXPERIENCES, ProjectSlug } from "@/data/portfolio";
 
-const experiences = [
-  {
-    role: "Software Engineer",
-    company: "Wealthyhood",
-    period: "Feb 2025 — Present",
-    description:
-      "Working across the full stack on an investment platform — TypeScript, React, MongoDB. Shipping features used by thousands of investors daily.",
-    current: true,
-  },
-  {
-    role: "Software Engineer",
-    company: "SLEED",
-    period: "May 2021 — Jan 2025",
-    description:
-      "One of the core developers of Bizweb, a custom e-commerce platform built with .NET 8 and React. Shipped storefronts for Lacoste, Bodytalk, Politeia, and AntetokounBros.",
-    current: false,
-  },
-  {
-    role: ".NET Developer",
-    company: "ED EXTEND P.C.",
-    period: "May 2020 — May 2021",
-    description:
-      "Developed high-performance e-commerce sites using nopCommerce (.NET 6) with custom MSSQL/MySQL integrations.",
-    current: false,
-  },
-  {
-    role: "Android Developer",
-    company: 'NCSR "DEMOKRITOS"',
-    period: "Mar 2018 — Jun 2018",
-    description:
-      "University placement working on the iWelli health platform. Integrated medical IoT devices via BLE API.",
-    current: false,
-  },
-];
+interface ExperienceProps {
+  onSelectProject: (slug: ProjectSlug) => void;
+}
 
-export default function Experience() {
+export default function Experience({ onSelectProject }: ExperienceProps) {
   return (
-    <section id="experience" className="py-32 relative">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-px bg-gradient-to-r from-transparent via-gold/25 to-transparent" />
-
-      <div className="max-w-6xl mx-auto px-6">
+    <section
+      id="experience"
+      className="py-20 sm:py-28 border-b border-border relative"
+    >
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <AnimatedSection>
-          <div className="flex items-center gap-4 mb-16">
-            <span className="text-xs font-mono text-gold tracking-wider uppercase">
-              03
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-light tracking-tight">
+          <div className="mb-12">
+            <p className="font-mono text-xs uppercase tracking-widest text-brass mb-2">
+              03 / Career Ledger
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-text">
               Work{" "}
-              <span className="font-display italic text-accent-light">
+              <span className="font-display italic text-accent">
                 Experience
               </span>
             </h2>
-            <div className="flex-1 h-px bg-border" />
           </div>
         </AnimatedSection>
 
-        <div className="relative">
-          {/* Timeline line */}
-          <div className="absolute left-[7px] top-2 bottom-2 w-px bg-border hidden sm:block" />
-
-          <div className="space-y-12">
-            {experiences.map((exp, i) => (
-              <AnimatedSection key={exp.company} delay={i * 0.1}>
-                <div className="flex gap-8">
-                  {/* Timeline dot */}
-                  <div className="hidden sm:flex flex-col items-center pt-2">
-                    <div
-                      className={`w-[15px] h-[15px] rounded-full border-2 ${
-                        exp.current
-                          ? "border-accent bg-accent/20"
-                          : "border-border bg-bg"
-                      }`}
-                    />
+        <div className="border-t border-border">
+          {EXPERIENCES.map((exp, i) => (
+            <AnimatedSection key={exp.company} delay={i * 0.06}>
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 py-7 border-b border-border items-start">
+                {/* Col 1: Period & Context */}
+                <div className="lg:col-span-3 space-y-1">
+                  <div
+                    className={`inline-flex items-center gap-2 font-mono text-xs ${
+                      exp.current ? "text-accent font-medium" : "text-text"
+                    }`}
+                  >
+                    {exp.current && (
+                      <span className="w-2 h-2 rounded-full bg-accent live-dot" />
+                    )}
+                    <span>{exp.period}</span>
                   </div>
+                  <p className="text-xs text-muted">{exp.context}</p>
+                </div>
 
-                  <div className="flex-1 space-y-2">
-                    <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
-                      <h3 className="text-lg font-medium text-text">
-                        {exp.role}
-                      </h3>
-                      <span className="text-accent-light text-sm">
-                        @ {exp.company}
+                {/* Col 2: Role, Company & Stack */}
+                <div className="lg:col-span-4 space-y-1.5">
+                  <h3 className="text-lg font-medium text-text">{exp.role}</h3>
+                  <p className="text-sm font-medium text-subtle">
+                    {exp.company}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {exp.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="font-mono text-xs px-2 py-0.5 rounded border border-border text-muted"
+                      >
+                        {tech}
                       </span>
-                    </div>
-                    <p className="text-xs font-mono text-muted">
-                      {exp.period}
-                    </p>
-                    <p className="text-subtle text-sm leading-relaxed max-w-xl">
-                      {exp.description}
-                    </p>
+                    ))}
                   </div>
                 </div>
-              </AnimatedSection>
-            ))}
-          </div>
+
+                {/* Col 3: Description & Cross-linked Project Chips */}
+                <div className="lg:col-span-5 space-y-3">
+                  <p className="text-sm text-subtle leading-relaxed">
+                    {exp.description}
+                  </p>
+                  {exp.linkedProjects && exp.linkedProjects.length > 0 && (
+                    <div className="flex flex-wrap gap-2">
+                      {exp.linkedProjects.map((link) => (
+                        <button
+                          key={link.slug}
+                          type="button"
+                          onClick={() => onSelectProject(link.slug)}
+                          className="text-xs px-2.5 py-1 rounded-full bg-surface border border-border text-text hover:border-accent hover:text-accent transition-colors cursor-pointer"
+                        >
+                          {link.label} <span aria-hidden="true">↗</span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </AnimatedSection>
+          ))}
         </div>
       </div>
     </section>

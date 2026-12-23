@@ -1,10 +1,4 @@
-import Header from "@/components/Header";
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Projects from "@/components/Projects";
-import Experience from "@/components/Experience";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
+import PortfolioShell from "@/components/PortfolioShell";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -22,7 +16,10 @@ const jsonLd = {
     addressLocality: "Athens",
     addressCountry: "GR",
   },
-  sameAs: ["https://www.linkedin.com/in/christopgr"],
+  sameAs: [
+    "https://www.linkedin.com/in/christopgr",
+    "https://github.com/christopgr",
+  ],
   knowsAbout: [
     "TypeScript",
     "React",
@@ -41,15 +38,7 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Header />
-      <main>
-        <Hero />
-        <About />
-        <Projects />
-        <Experience />
-        <Contact />
-      </main>
-      <Footer />
+      <PortfolioShell />
     </>
   );
 }

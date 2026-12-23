@@ -2,27 +2,49 @@
 
 import { useState } from "react";
 import AnimatedSection from "./AnimatedSection";
+import { SITE_INFO } from "@/data/portfolio";
 
-const socials = [
-  {
-    label: "Email",
-    value: "ctopalis@gmail.com",
-    href: "mailto:ctopalis@gmail.com",
-  },
+const TOPICS = [
+  "Say Hello",
+  "Engineering Chat",
+  "Fintech / Commerce",
+  "Advisory",
+] as const;
+
+const channels = [
   {
     label: "LinkedIn",
-    value: "christopgr",
-    href: "https://www.linkedin.com/in/christopgr",
+    value: SITE_INFO.linkedinHandle,
+    href: SITE_INFO.linkedin,
   },
   {
     label: "GitHub",
-    value: "christopgr",
-    href: "https://github.com/christopgr",
+    value: SITE_INFO.githubHandle,
+    href: SITE_INFO.github,
+  },
+  {
+    label: "Mailto",
+    value: "Open mail app",
+    href: `mailto:${SITE_INFO.email}`,
   },
 ];
 
 export default function Contact() {
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
+    "idle"
+  );
+  const [topic, setTopic] = useState<string>(TOPICS[0]);
+  const [copied, setCopied] = useState(false);
+
+  async function handleCopyEmail() {
+    try {
+      await navigator.clipboard.writeText(SITE_INFO.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.location.href = `mailto:${SITE_INFO.email}`;
+    }
+  }
 
   async function handleSubmit(e: React.SyntheticEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -46,124 +68,231 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="py-32 relative">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-px bg-gradient-to-r from-transparent via-gold/25 to-transparent" />
-
-      <div className="max-w-6xl mx-auto px-6">
+    <section id="contact" className="py-20 sm:py-28 relative">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <AnimatedSection>
-          <div className="flex items-center gap-4 mb-16">
-            <span className="text-xs font-mono text-gold tracking-wider uppercase">
-              04
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-light tracking-tight">
-              Get in{" "}
-              <span className="font-display italic text-accent-light">
-                Touch
+          <div className="mb-12">
+            <p className="font-mono text-xs uppercase tracking-widest text-brass mb-2">
+              04 / Contact
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-text">
+              Start a{" "}
+              <span className="font-display italic text-accent">
+                conversation
               </span>
             </h2>
-            <div className="flex-1 h-px bg-border" />
           </div>
         </AnimatedSection>
 
-        <div className="grid md:grid-cols-2 gap-16">
-          <AnimatedSection delay={0.1}>
-            <div className="space-y-6">
-              <p className="text-subtle leading-relaxed max-w-md">
-                There is low availability for new projects, but I am always open to a good
-                conversation. Feel free to reach out.
-              </p>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          {/* Left: Availability, Copy Email & Channels */}
+          <AnimatedSection delay={0.08} className="lg:col-span-5 space-y-6">
+            <p className="text-sm sm:text-base text-subtle leading-relaxed">
+              There is low availability for new projects, but I am always open
+              to a good conversation. Feel free to reach out.
+            </p>
 
-              <div className="space-y-4">
-                {socials.map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center gap-4 py-3 border-b border-border hover:border-muted transition-colors"
-                  >
-                    <span className="text-xs font-mono text-muted w-20">
-                      {social.label}
-                    </span>
-                    <span className="text-text group-hover:text-accent-light transition-colors">
-                      {social.value}
-                    </span>
-                    <svg
-                      className="w-3.5 h-3.5 ml-auto text-muted group-hover:text-accent-light group-hover:translate-x-0.5 transition-all"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      strokeWidth={1.5}
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"
-                      />
-                    </svg>
-                  </a>
-                ))}
+            {/* Quick Copy Email Box */}
+            <div className="p-4 rounded-xl bg-surface border border-border flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <div className="font-mono text-xs text-muted">Direct Email</div>
+                <div className="text-sm font-medium text-text truncate">
+                  {SITE_INFO.email}
+                </div>
               </div>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="px-3.5 py-1.5 rounded-full text-xs font-medium bg-bg border border-border-strong text-text hover:border-text transition-colors shrink-0 cursor-pointer"
+              >
+                {copied ? "Copied ✓" : "Copy"}
+              </button>
+            </div>
+
+            {/* Hairline Channel Links */}
+            <div className="border-t border-border">
+              {channels.map((channel) => (
+                <a
+                  key={channel.label}
+                  href={channel.href}
+                  target={
+                    channel.href.startsWith("http") ? "_blank" : undefined
+                  }
+                  rel={
+                    channel.href.startsWith("http")
+                      ? "noopener noreferrer"
+                      : undefined
+                  }
+                  className="group flex items-center justify-between py-3.5 border-b border-border hover:border-border-strong transition-colors text-sm"
+                >
+                  <span className="font-mono text-xs text-muted w-24">
+                    {channel.label}
+                  </span>
+                  <span className="flex-1 font-medium text-text group-hover:text-accent transition-colors">
+                    {channel.value}
+                  </span>
+                  <span
+                    className="text-accent transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  >
+                    ↗
+                  </span>
+                </a>
+              ))}
             </div>
           </AnimatedSection>
 
-          <AnimatedSection delay={0.2}>
-            <div className="p-8 rounded-2xl bg-surface border border-border glow">
-              <p className="text-xs font-mono text-gold-dim tracking-wider uppercase mb-6">
-                Quick message
-              </p>
+          {/* Right: Architectural Message Card */}
+          <AnimatedSection delay={0.16} className="lg:col-span-7">
+            <div className="p-6 sm:p-8 rounded-2xl bg-surface border border-border">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+                <span className="font-mono text-xs uppercase tracking-wider text-brass">
+                  Quick Note
+                </span>
+                <span className="text-xs text-muted">
+                  Direct to {SITE_INFO.email}
+                </span>
+              </div>
+
               {status === "sent" ? (
-                <div className="text-center py-8">
-                  <p className="text-text font-medium mb-1">Message sent!</p>
-                  <p className="text-subtle text-sm">Thanks for reaching out. I&apos;ll get back to you soon.</p>
+                <div className="text-center py-10 space-y-2.5">
+                  <div className="w-10 h-10 rounded-full bg-accent text-white mx-auto flex items-center justify-center text-sm">
+                    ✓
+                  </div>
+                  <p className="text-base font-medium text-text">
+                    Message sent!
+                  </p>
+                  <p className="text-sm text-subtle">
+                    Thanks for reaching out. I&apos;ll get back to you soon.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setStatus("idle")}
+                    className="mt-2 text-xs font-medium text-accent hover:underline underline-offset-4 cursor-pointer"
+                  >
+                    Send another message
+                  </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <input
-                    type="hidden"
-                    name="access_key"
-                    value="f012fcb2-f65d-49a6-8ff9-99b9901a4d5e"
-                  />
-                  <input type="hidden" name="subject" value="New message from christopalis.com" />
-                  <input type="checkbox" name="botcheck" className="hidden" />
-                  <div>
+                <>
+                  {/* Selectable topic chips */}
+                  <div className="mb-5">
+                    <span className="block text-xs text-muted mb-2">
+                      Topic
+                    </span>
+                    <div
+                      role="group"
+                      aria-label="Message topic"
+                      className="flex flex-wrap gap-2"
+                    >
+                      {TOPICS.map((item) => {
+                        const selected = topic === item;
+                        return (
+                          <button
+                            key={item}
+                            type="button"
+                            onClick={() => setTopic(item)}
+                            aria-pressed={selected}
+                            className={`text-xs px-3 py-1.5 rounded-full font-medium transition-colors cursor-pointer ${
+                              selected
+                                ? "bg-text text-surface"
+                                : "bg-bg border border-border text-subtle hover:border-border-strong hover:text-text"
+                            }`}
+                          >
+                            {item}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <form onSubmit={handleSubmit} className="space-y-4">
                     <input
-                      type="text"
-                      name="name"
-                      placeholder="Your name"
-                      required
-                      className="w-full bg-bg border border-border rounded-lg px-4 py-3 text-sm text-text placeholder:text-muted focus:outline-none focus:border-accent/40 transition-colors"
+                      type="hidden"
+                      name="access_key"
+                      value={SITE_INFO.web3FormsKey}
                     />
-                  </div>
-                  <div>
                     <input
-                      type="email"
-                      name="email"
-                      placeholder="Your email"
-                      required
-                      className="w-full bg-bg border border-border rounded-lg px-4 py-3 text-sm text-text placeholder:text-muted focus:outline-none focus:border-accent/40 transition-colors"
+                      type="hidden"
+                      name="subject"
+                      value={`[${topic}] New message from christopalis.com`}
                     />
-                  </div>
-                  <div>
-                    <textarea
-                      name="message"
-                      rows={4}
-                      placeholder="Your message..."
-                      required
-                      className="w-full bg-bg border border-border rounded-lg px-4 py-3 text-sm text-text placeholder:text-muted focus:outline-none focus:border-accent/40 transition-colors resize-none"
+                    <input
+                      type="checkbox"
+                      name="botcheck"
+                      className="hidden"
+                      tabIndex={-1}
+                      autoComplete="off"
                     />
-                  </div>
-                  {status === "error" && (
-                    <p className="text-accent text-sm">Something went wrong. Try again or email me directly.</p>
-                  )}
-                  <button
-                    type="submit"
-                    disabled={status === "sending"}
-                    className="px-6 py-3 rounded-full bg-accent text-white text-sm font-medium hover:bg-accent-dim transition-colors duration-200 w-full disabled:opacity-60"
-                  >
-                    {status === "sending" ? "Sending..." : "Send Message"}
-                  </button>
-                </form>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label
+                          htmlFor="contact-name"
+                          className="block text-xs font-medium text-subtle mb-1.5"
+                        >
+                          Name
+                        </label>
+                        <input
+                          id="contact-name"
+                          type="text"
+                          name="name"
+                          placeholder="Your name"
+                          required
+                          className="w-full bg-bg border border-border rounded-xl px-3.5 py-2.5 text-sm text-text placeholder:text-muted focus:outline-none focus:border-accent transition-colors"
+                        />
+                      </div>
+                      <div>
+                        <label
+                          htmlFor="contact-email"
+                          className="block text-xs font-medium text-subtle mb-1.5"
+                        >
+                          Email
+                        </label>
+                        <input
+                          id="contact-email"
+                          type="email"
+                          name="email"
+                          placeholder="you@domain.com"
+                          required
+                          className="w-full bg-bg border border-border rounded-xl px-3.5 py-2.5 text-sm text-text placeholder:text-muted focus:outline-none focus:border-accent transition-colors"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-message"
+                        className="block text-xs font-medium text-subtle mb-1.5"
+                      >
+                        Message
+                      </label>
+                      <textarea
+                        id="contact-message"
+                        name="message"
+                        rows={4}
+                        placeholder="Your message..."
+                        required
+                        className="w-full bg-bg border border-border rounded-xl px-3.5 py-2.5 text-sm text-text placeholder:text-muted focus:outline-none focus:border-accent transition-colors resize-none"
+                      />
+                    </div>
+
+                    {status === "error" && (
+                      <p className="text-accent text-xs font-medium">
+                        Something went wrong. Please try again or email me
+                        directly.
+                      </p>
+                    )}
+
+                    <button
+                      type="submit"
+                      disabled={status === "sending"}
+                      className="w-full px-6 py-3 rounded-full bg-accent text-white text-sm font-medium hover:bg-accent-dim transition-colors duration-200 disabled:opacity-60 cursor-pointer"
+                    >
+                      {status === "sending" ? "Sending..." : "Send Message →"}
+                    </button>
+                  </form>
+                </>
               )}
             </div>
           </AnimatedSection>
