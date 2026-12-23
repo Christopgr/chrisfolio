@@ -4,7 +4,7 @@ import "./globals.css";
 const SITE_URL = "https://christopalis.com";
 
 export const viewport: Viewport = {
-  themeColor: "#faf9f5",
+  themeColor: "#f5f3ee",
 };
 
 export const metadata: Metadata = {
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     template: "%s | Chris Topalis",
   },
   description:
-    "Software engineer in Athens working on the API layer and full-stack investment platform at Wealthyhood. Previously built e-commerce platforms and ERP integrations at SLEED.",
+    "Software engineer in Athens building financial APIs at Wealthyhood. Previously architected custom e-commerce platforms and ERP integrations at SLEED for Lacoste, Politeia, AntetokounBros, and Bodytalk.",
   keywords: [
     "Chris Topalis",
     "Software Engineer",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     "TypeScript",
     "React",
     "Next.js",
-    ".NET",
+    ".NET 8",
     "MongoDB",
     "Athens",
     "Wealthyhood",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     siteName: "Chris Topalis",
     title: "Chris Topalis — Software Engineer",
     description:
-      "Software engineer in Athens building fintech APIs at Wealthyhood. Previously architected e-commerce platforms and ERP integrations.",
+      "Software engineer in Athens building financial APIs at Wealthyhood and full-stack commerce infrastructure.",
     images: [
       {
         url: "/opengraph-image",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Chris Topalis — Software Engineer",
     description:
-      "Software engineer in Athens building fintech APIs at Wealthyhood. Previously architected e-commerce platforms and ERP integrations.",
+      "Software engineer in Athens building financial APIs at Wealthyhood and full-stack commerce infrastructure.",
     images: ["/opengraph-image"],
   },
   alternates: {
@@ -79,7 +79,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-3 focus:py-2 focus:bg-text focus:text-bg focus:text-sm focus:rounded"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-3.5 focus:py-2 focus:bg-obsidian focus:text-paper focus:text-sm focus:rounded-md"
         >
           Skip to content
         </a>

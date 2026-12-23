@@ -1,37 +1,55 @@
+"use client";
+
 import { SITE_INFO } from "@/data/portfolio";
+
+interface HeaderProps {
+  onOpenCommand: () => void;
+}
 
 const navLinks = [
   { label: "Work", href: "#work" },
   { label: "Experience", href: "#experience" },
-  { label: "Background", href: "#background" },
+  { label: "Story", href: "#story" },
   { label: "Contact", href: "#contact" },
 ];
 
-export default function Header() {
+export default function Header({ onOpenCommand }: HeaderProps) {
   return (
-    <header className="w-full">
-      <div className="max-w-[880px] mx-auto px-5 sm:px-8 pt-8 sm:pt-12 pb-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3 border-b border-border">
+    <header className="relative z-20 w-full border-b border-line">
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-10 h-16 flex items-center justify-between gap-4">
         <a
           href="#top"
-          className="font-serif text-[21px] font-medium tracking-[-0.015em] text-text hover:text-accent transition-colors"
+          className="font-serif text-[22px] tracking-[-0.02em] text-ink hover:text-clay transition-colors whitespace-nowrap"
         >
           {SITE_INFO.name}
         </a>
 
         <nav
           aria-label="Primary navigation"
-          className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-subtle"
+          className="hidden sm:flex items-center gap-7 text-sm text-ink-secondary"
         >
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="hover:text-text transition-colors py-0.5"
+              className="hover:text-ink transition-colors py-1"
             >
               {link.label}
             </a>
           ))}
         </nav>
+
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={onOpenCommand}
+            aria-label="Open command palette"
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-line-strong bg-paper/80 text-xs text-ink-secondary hover:border-ink hover:text-ink transition-colors cursor-pointer"
+          >
+            <span className="hidden sm:inline">Menu</span>
+            <kbd className="font-mono text-xs text-ink">⌘K</kbd>
+          </button>
+        </div>
       </div>
     </header>
   );

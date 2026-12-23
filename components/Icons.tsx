@@ -2,7 +2,7 @@ interface IconProps {
   className?: string;
 }
 
-export function ArrowUpRightIcon({ className = "w-3.5 h-3.5" }: IconProps) {
+export function ArrowUpRightIcon({ className = "w-4 h-4" }: IconProps) {
   return (
     <svg
       className={className}
@@ -20,7 +20,7 @@ export function ArrowUpRightIcon({ className = "w-3.5 h-3.5" }: IconProps) {
   );
 }
 
-export function ChevronIcon({ className = "w-3.5 h-3.5" }: IconProps) {
+export function CloseIcon({ className = "w-4 h-4" }: IconProps) {
   return (
     <svg
       className={className}
@@ -32,7 +32,8 @@ export function ChevronIcon({ className = "w-3.5 h-3.5" }: IconProps) {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <path d="M4.25 6.25L8 10L11.75 6.25" />
+      <path d="M4 4L12 12" />
+      <path d="M12 4L4 12" />
     </svg>
   );
 }
@@ -68,6 +69,54 @@ export function CheckIcon({ className = "w-3.5 h-3.5" }: IconProps) {
       aria-hidden="true"
     >
       <path d="M3.25 8.5L6.5 11.75L12.75 4.75" />
+    </svg>
+  );
+}
+
+export function PlayIcon({ className = "w-3.5 h-3.5" }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 16 16"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M5 3.6C5 3.14 5.5 2.86 5.89 3.1L12.64 7.5C12.99 7.73 12.99 8.27 12.64 8.5L5.89 12.9C5.5 13.14 5 12.86 5 12.4V3.6Z" />
+    </svg>
+  );
+}
+
+export function SearchIcon({ className = "w-4 h-4" }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="7.25" cy="7.25" r="4.75" />
+      <path d="M10.75 10.75L14 14" />
+    </svg>
+  );
+}
+
+export function ChevronIcon({ className = "w-3.5 h-3.5" }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M4.25 6.25L8 10L11.75 6.25" />
     </svg>
   );
 }
